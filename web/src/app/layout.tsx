@@ -1,0 +1,26 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/outfit";
+import "./globals.css";
+import { sitio } from "@/lib/sitio";
+
+const titulo = "ManiBot | Chatbots de WhatsApp para tu negocio";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(sitio.url || "http://localhost:3000"),
+  title: { default: titulo, template: "%s | ManiBot" },
+  description: sitio.descripcion,
+  openGraph: { type: "website", locale: "es_CO", siteName: sitio.nombre, title: titulo, description: sitio.descripcion },
+  // Sin dominio definitivo, los buscadores no deben guardar la página.
+  robots: sitio.url ? undefined : { index: false },
+};
+
+export const viewport: Viewport = { themeColor: "#ffd0b8" };
+
+export default function Raiz({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es-CO">
+      <body>{children}</body>
+    </html>
+  );
+}
