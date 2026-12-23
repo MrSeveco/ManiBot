@@ -8,7 +8,7 @@ export const sitio = {
   /** Dirección final, por ejemplo "https://midominio.co". Vacío hasta comprar el dominio. */
   url: "",
   /** Con indicativo y sin signos: 57 + los 10 dígitos. Vacío hasta definir el número. */
-  whatsapp: "",
+  whatsapp: "573044738080",
 };
 
 /** Un solo plan por ahora. Mientras `definidos` sea false, la página no muestra ninguna cifra. */
