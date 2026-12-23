@@ -31,7 +31,7 @@ export function Contacto() {
           <h2 className="titulo-2">Cuéntanos de tu negocio</h2>
           <label className="mt-5 block font-bold">
             ¿Qué tipo de negocio tienes?
-            <select id="contacto-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className="campo">
+            <select id="contacto-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className="campo campo-lista">
               {[...negocios.map((n) => n.tipo), "Otro"].map((t) => <option key={t}>{t}</option>)}
             </select>
           </label>

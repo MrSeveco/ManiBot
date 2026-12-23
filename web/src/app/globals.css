@@ -52,6 +52,13 @@
   border-radius: 16px; background: #fff; color: var(--color-noche); font-size: 16px; font-weight: 400; color-scheme: light;
 }
 
+/* Lista desplegable con flecha propia: la del navegador queda pegada al borde. */
+@utility campo-lista {
+  appearance: none; padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%2311143d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center; background-size: 14px 9px;
+}
+
 /* La cabina recorre el cable del paisaje (de 0,328 a 1660,120 en unidades del dibujo). */
 @keyframes viaje { from { transform: translate(-90px, 339px); } to { transform: translate(1730px, 111px); } }
 @keyframes vaiven { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }

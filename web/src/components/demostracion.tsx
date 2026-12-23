@@ -87,7 +87,7 @@ export function Demostracion() {
     <div id="demo" className="mx-auto w-full max-w-[430px] min-w-0">
       <label className="mb-3 block font-bold">
         Pruébalo con un negocio como el tuyo
-        <select id="tipo" value={negocio.id} onChange={(e) => elegirNegocio(e.target.value)} className="campo border-2 border-noche font-semibold">
+        <select id="tipo" value={negocio.id} onChange={(e) => elegirNegocio(e.target.value)} className="campo campo-lista border-2 border-noche font-semibold">
           {negocios.map((n) => <option key={n.id} value={n.id}>{n.tipo}</option>)}
         </select>
       </label>
