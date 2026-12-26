@@ -1,6 +1,7 @@
 import { Contacto } from "@/components/contacto";
 import { EstadoSitio } from "@/components/estado-sitio";
 import { Encabezado } from "@/components/encabezado";
+import { Homenaje } from "@/components/homenaje";
 import { ListaNegocios } from "@/components/lista-negocios";
 import { Panel } from "@/components/panel";
 import { Pasos } from "@/components/pasos";
@@ -31,6 +32,7 @@ export default function Inicio() {
         <Plan />
         <Preguntas />
         <Contacto />
+        <Homenaje />
       </main>
       <PiePagina />
     </EstadoSitio>
