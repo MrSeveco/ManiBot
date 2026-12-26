@@ -7,7 +7,8 @@ import { sitio } from "@/lib/sitio";
 const titulo = "ManiBot | Chatbots de WhatsApp para tu negocio";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(sitio.url || "http://localhost:3000"),
+  // Cloudflare Pages entrega CF_PAGES_URL al compilar; sirve mientras no haya dominio.
+  metadataBase: new URL(sitio.url || process.env.CF_PAGES_URL || "http://localhost:3000"),
   title: { default: titulo, template: "%s | ManiBot" },
   description: sitio.descripcion,
   openGraph: { type: "website", locale: "es_CO", siteName: sitio.nombre, title: titulo, description: sitio.descripcion },

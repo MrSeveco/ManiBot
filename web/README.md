@@ -37,4 +37,4 @@ npm test
 npm run build
 ```
 
-La carpeta `out/` queda lista para publicar. En Cloudflare Pages: directorio raíz `web`, comando `npm run build` y salida `out`.
+La carpeta `out/` queda lista para publicar. En Cloudflare Pages: directorio raíz `web`, comando `npm run build` y salida `out`. La versión de Node está en `.nvmrc`.
