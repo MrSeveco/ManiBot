@@ -3,10 +3,10 @@ import { pesos, plan } from "@/lib/sitio";
 export function Plan() {
   const { precio, pruebaDias } = plan;
   return (
-    <section id="plan" className="franja bg-bruma">
+    <section id="plan" className="franja">
       <div className="contenedor">
-        <h2 className="titulo-2">Un solo plan, con todo lo necesario</h2>
-        <div className="mt-10 grid overflow-hidden rounded-[26px] bg-tarjeta md:grid-cols-[.85fr_1.15fr]">
+        <h2 className="titulo-2">Un plan para tu chatbot, con todo lo necesario</h2>
+        <div className="mt-10 grid overflow-hidden rounded-[26px] border-2 border-linea bg-tarjeta md:grid-cols-[.85fr_1.15fr]">
           <div className="flex flex-col items-start bg-cielo p-7 text-white lg:p-10">
             <h3 className="text-[28px]">{plan.nombre}</h3>
             {precio.definidos ? (
@@ -28,6 +28,7 @@ export function Plan() {
         </div>
         <ul className="mt-6 list-disc space-y-2 pl-5 text-suave">
           {precio.definidos && <li>{precio.nota} Una conversación son todos los mensajes con una persona en 24 horas.</li>}
+          <li>Las páginas web y las demás automatizaciones se cotizan según lo que necesites.</li>
           <li>Meta cobra algunos mensajes aparte. Los pagas en tu propia cuenta de WhatsApp.</li>
         </ul>
       </div>

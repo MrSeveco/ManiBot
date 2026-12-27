@@ -4,16 +4,22 @@ export const sitio = {
   nombre: "ManiBot",
   eslogan: "Lleva cada mensaje a tu destino",
   descripcion:
-    "Chatbots de WhatsApp con inteligencia artificial para cualquier negocio, por suscripción mensual. Hecho en Manizales.",
+    "Automatización con inteligencia artificial para micro, pequeñas y medianas empresas: chatbots de WhatsApp, páginas web y tareas automáticas. Hecho en Manizales.",
   /** Dirección final, por ejemplo "https://midominio.co". Vacío hasta comprar el dominio. */
   url: "",
   /** Con indicativo y sin signos: 57 + los 10 dígitos. Vacío hasta definir el número. */
   whatsapp: "573044738080",
+  redes: [
+    ["Instagram", "https://www.instagram.com/manibot_/"],
+    ["Facebook", "https://www.facebook.com/profile.php?id=61597586385644"],
+    ["TikTok", "https://www.tiktok.com/@manibotautomatizacion"],
+    ["Threads", "https://www.threads.com/@manibot_"],
+  ],
 };
 
-/** Un solo plan por ahora. Mientras `definidos` sea false, la página no muestra ninguna cifra. */
+/** Plan del chatbot; los demás servicios se cotizan. Uno solo por ahora. Mientras `definidos` sea false, la página no muestra ninguna cifra. */
 export const plan = {
-  nombre: "Plan ManiBot",
+  nombre: "Plan Chatbot",
   incluye: [
     "Respuestas a preguntas frecuentes",
     "Catálogo o menú con precios",

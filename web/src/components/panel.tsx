@@ -19,10 +19,10 @@ const hilo = [
 
 export function Panel() {
   return (
-    <section className="franja">
+    <section className="franja bg-bruma">
       <div className="contenedor grid items-center gap-x-16 gap-y-9 lg:grid-cols-[.8fr_1.2fr]">
         <div>
-          <h2 className="titulo-2">Tú sigues al mando desde el panel</h2>
+          <h2 className="titulo-2">Tú sigues al mando desde el panel del chatbot</h2>
           <ul className="mt-5 list-disc space-y-2 pl-5 marker:text-atardecer">{puntos.map((p) => <li key={p}>{p}</li>)}</ul>
           <p className="mt-4 text-sm font-semibold">Vista previa del diseño, con datos de ejemplo.</p>
         </div>

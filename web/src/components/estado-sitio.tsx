@@ -1,18 +1,22 @@
 "use client";
 
+import type { ServicioId } from "@/lib/servicios";
 import { createContext, use, useState } from "react";
 
 type Valor = {
   negocioId: string;
   elegirNegocio: (id: string) => void;
+  servicioId: ServicioId;
+  elegirServicio: (id: ServicioId) => void;
 };
 
 const Contexto = createContext<Valor | null>(null);
 
-/** Une la lista de negocios con la demostración: lo que se elige en una se refleja en la otra. */
+/** Une la lista de negocios con la demostración, y la de servicios con el formulario de contacto. */
 export function EstadoSitio({ children }: { children: React.ReactNode }) {
   const [negocioId, elegirNegocio] = useState("restaurante");
-  return <Contexto value={{ negocioId, elegirNegocio }}>{children}</Contexto>;
+  const [servicioId, elegirServicio] = useState<ServicioId>("chatbot");
+  return <Contexto value={{ negocioId, elegirNegocio, servicioId, elegirServicio }}>{children}</Contexto>;
 }
 
 export function useSitio() {

@@ -36,14 +36,14 @@ export function Portada() {
       <Paisaje />
       <div className="contenedor relative grid items-start gap-x-9 gap-y-9 pt-6 pb-14 md:grid-cols-2 md:pt-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-20">
         <div className="md:pt-10">
-          <h1 className="text-[clamp(36px,4.6vw,60px)]">Un chatbot de WhatsApp para tu negocio, sea cual sea</h1>
+          <h1 className="text-[clamp(36px,4.6vw,60px)]">Automatiza tu negocio con inteligencia artificial</h1>
           <p className="mt-4 font-titulo text-[clamp(21px,2vw,26px)] leading-tight font-bold text-cielo">{sitio.eslogan}</p>
           <p className="mt-4 max-w-[36ch] text-xl font-medium">
-            Responde preguntas, toma pedidos, recibe citas y prepara cotizaciones. Cuando hace falta, te pasa la conversación.
+            Chatbots de WhatsApp, páginas web y tareas que se hacen solas, para empresas de cualquier sector.
           </p>
           <div className="relative z-1 mt-7 flex flex-wrap gap-3 max-md:flex-col max-md:items-start">
-            <a href="#contacto" className="boton boton-azul">Quiero uno para mi negocio</a>
-            <a href="#plan" className="boton boton-blanco">Ver el plan</a>
+            <a href="#contacto" className="boton boton-azul">Quiero automatizar</a>
+            <a href="#servicios" className="boton boton-blanco">Ver servicios</a>
           </div>
           <CabinaCelular />
         </div>

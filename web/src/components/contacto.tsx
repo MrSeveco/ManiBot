@@ -3,10 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import { negocios } from "@/lib/negocios";
+import { redactar, servicios, type ServicioId } from "@/lib/servicios";
 import { enlaceWhatsApp, sitio } from "@/lib/sitio";
-
-const redactar = (tipo: string) =>
-  `Hola, ManiBot. ${tipo === "Otro" ? "Tengo un negocio" : `Tengo este tipo de negocio: ${tipo.toLowerCase()},`} y quiero un chatbot de WhatsApp.`;
+import { useSitio } from "./estado-sitio";
 
 function LogoWhatsApp() {
   return (
@@ -17,10 +16,11 @@ function LogoWhatsApp() {
 }
 
 export function Contacto() {
+  const { servicioId, elegirServicio } = useSitio();
   const [tipo, setTipo] = useState(negocios[0].tipo);
   const [propio, setPropio] = useState<string | null>(null);
   const [aviso, setAviso] = useState("");
-  const mensaje = propio ?? redactar(tipo);
+  const mensaje = propio ?? redactar(servicioId, tipo);
 
   async function copiar() {
     try {
@@ -38,6 +38,13 @@ export function Contacto() {
         <div>
           <h2 className="titulo-2">Cuéntanos de tu negocio</h2>
           <label className="mt-5 block font-bold">
+            ¿Qué necesitas?
+            <select id="contacto-servicio" value={servicioId} onChange={(e) => elegirServicio(e.target.value as ServicioId)} className="campo campo-lista">
+              {servicios.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+              <option value="asesoria">No sé, quiero que me orienten</option>
+            </select>
+          </label>
+          <label className="mt-4 block font-bold">
             ¿Qué tipo de negocio tienes?
             <select id="contacto-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className="campo campo-lista">
               {[...negocios.map((n) => n.tipo), "Otro"].map((t) => <option key={t}>{t}</option>)}

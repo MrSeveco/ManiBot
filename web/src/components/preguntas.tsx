@@ -1,10 +1,12 @@
 const preguntas = [
-  ["¿Sirve para mi tipo de negocio?", "Si tus clientes te escriben por WhatsApp, lo más probable es que sí. Lo revisamos contigo antes de cobrarte. Por ahora no manejamos datos de salud de personas."],
-  ["¿Puedo conservar mi número?", "Depende de cómo lo uses hoy. Lo revisamos antes de instalar para que no pierdas conversaciones."],
+  ["¿Sirve para mi tipo de empresa?", "Trabajamos con micro, pequeñas y medianas empresas de cualquier sector. Lo revisamos contigo antes de cobrarte. Por ahora no manejamos datos de salud de personas."],
+  ["¿Tengo que contratar todos los servicios?", "No. Empiezas con el que más te sirva y puedes sumar otros después."],
+  ["¿Cuánto cuesta?", "Depende de lo que necesites. Nos cuentas cómo trabajas hoy y te cotizamos antes de empezar."],
+  ["¿Puedo conservar mi número de WhatsApp?", "Depende de cómo lo uses hoy. Lo revisamos antes de instalar para que no pierdas conversaciones."],
   ["¿Qué pasa si el bot no sabe la respuesta?", "Lo dice, avisa a tu equipo y se detiene. Los precios salen de tu catálogo, no de la inteligencia artificial."],
   ["¿Mis clientes sabrán que es un bot?", "Sí. Se presenta como asistente automático y ofrece hablar con una persona."],
   ["¿De quién son los datos?", "De tu negocio. Si te retiras, te los entregamos y los borramos en 30 días."],
-  ["¿Cómo cancelo?", "Avisas con 15 días. El servicio es mes a mes."],
+  ["¿Cómo cancelo el chatbot?", "Avisas con 15 días. El servicio es mes a mes."],
 ];
 
 export function Preguntas() {

@@ -1,8 +1,8 @@
 import Image from "next/image";
 
 const enlaces = [
-  ["#negocios", "Negocios"],
-  ["#pasos", "Cómo funciona"],
+  ["#servicios", "Servicios"],
+  ["#negocios", "Chatbot"],
   ["#plan", "Plan"],
   ["#preguntas", "Preguntas"],
 ];

@@ -4,7 +4,7 @@ import "@fontsource-variable/outfit";
 import "./globals.css";
 import { sitio } from "@/lib/sitio";
 
-const titulo = "ManiBot | Chatbots de WhatsApp para tu negocio";
+const titulo = "ManiBot | Automatización con IA para tu negocio";
 
 export const metadata: Metadata = {
   // Cloudflare Pages entrega CF_PAGES_URL al compilar; sirve mientras no haya dominio.

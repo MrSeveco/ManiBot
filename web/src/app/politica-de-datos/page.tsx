@@ -21,7 +21,7 @@ const secciones: [string, string[]][] = [
     "Solo te enviaremos publicidad si la autorizas, y puedes retirar ese permiso cuando quieras.",
   ]],
   ["Los datos de los clientes de cada negocio", [
-    "Cuando un negocio usa ManiBot, ese negocio es el responsable de los datos de sus clientes y ManiBot los trata por encargo suyo, según el contrato.",
+    "Cuando un negocio usa los servicios de ManiBot, ese negocio es el responsable de los datos de sus clientes y ManiBot los trata por encargo suyo, según el contrato.",
     "Si escribiste a un negocio que usa ManiBot, dirige tu solicitud a ese negocio. Le ayudaremos a atenderla.",
   ]],
   ["Con quién se comparten", [

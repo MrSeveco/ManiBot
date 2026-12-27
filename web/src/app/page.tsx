@@ -10,6 +10,7 @@ import { Piezas } from "@/components/piezas";
 import { Plan } from "@/components/plan";
 import { Portada } from "@/components/portada";
 import { Preguntas } from "@/components/preguntas";
+import { Servicios } from "@/components/servicios";
 
 export default function Inicio() {
   return (
@@ -17,9 +18,10 @@ export default function Inicio() {
       <Encabezado />
       <main>
         <Portada />
-        <section id="negocios" className="franja">
+        <Servicios />
+        <section id="negocios" className="franja bg-bruma">
           <div className="contenedor">
-            <h2 className="titulo-2">El mismo bot se acomoda a cada negocio</h2>
+            <h2 className="titulo-2">El chatbot se acomoda a cada negocio</h2>
             <p className="mt-4 max-w-[60ch] text-[19px] text-suave">
               Elige uno y conversa con él. Si el tuyo no está, se arma con las mismas piezas.
             </p>
