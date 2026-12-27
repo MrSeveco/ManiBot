@@ -4,7 +4,7 @@ export const sitio = {
   nombre: "ManiBot",
   eslogan: "Lleva cada mensaje a tu destino",
   descripcion:
-    "Automatización con inteligencia artificial para micro, pequeñas y medianas empresas: chatbots de WhatsApp, páginas web y tareas automáticas. Hecho en Manizales.",
+    "Chatbots de WhatsApp, páginas web y automatización con inteligencia artificial para micro, pequeñas y medianas empresas. Desde Manizales, crecemos juntos con tecnología.",
   /** Dirección final, por ejemplo "https://midominio.co". Vacío hasta comprar el dominio. */
   url: "",
   /** Con indicativo y sin signos: 57 + los 10 dígitos. Vacío hasta definir el número. */

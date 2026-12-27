@@ -1,7 +1,8 @@
 import type { Negocio } from "./negocios";
 import { pesos } from "./sitio";
 
-export type Mensaje = { de: "bot" | "cliente" | "aviso"; texto: string };
+/** `enlace` agrega el botón de WhatsApp al mensaje. */
+export type Mensaje = { de: "bot" | "cliente" | "aviso"; texto: string; enlace?: boolean };
 /** `paso` es la pregunta en curso; null cuando no hay una solicitud abierta. */
 export type Estado = { paso: number | null; datos: string[] };
 export type Respuesta = { mensajes: Mensaje[]; estado: Estado; opciones: string[] };

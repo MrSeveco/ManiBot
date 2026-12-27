@@ -1,6 +1,7 @@
 const preguntas = [
   ["¿Sirve para mi tipo de empresa?", "Trabajamos con micro, pequeñas y medianas empresas de cualquier sector. Lo revisamos contigo antes de cobrarte. Por ahora no manejamos datos de salud de personas."],
-  ["¿Tengo que contratar todos los servicios?", "No. Empiezas con el que más te sirva y puedes sumar otros después."],
+  ["¿Qué incluye la página web?", "Nos encargamos del diseño, el dominio y la publicación. Las secciones y el contenido los definimos contigo."],
+  ["¿Y si necesito otra automatización?", "Cuéntanos la idea. La analizamos y te decimos si la podemos hacer."],
   ["¿Cuánto cuesta?", "Depende de lo que necesites. Nos cuentas cómo trabajas hoy y te cotizamos antes de empezar."],
   ["¿Puedo conservar mi número de WhatsApp?", "Depende de cómo lo uses hoy. Lo revisamos antes de instalar para que no pierdas conversaciones."],
   ["¿Qué pasa si el bot no sabe la respuesta?", "Lo dice, avisa a tu equipo y se detiene. Los precios salen de tu catálogo, no de la inteligencia artificial."],

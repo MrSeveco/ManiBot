@@ -39,7 +39,7 @@ export function Portada() {
           <h1 className="text-[clamp(36px,4.6vw,60px)]">Automatiza tu negocio con inteligencia artificial</h1>
           <p className="mt-4 font-titulo text-[clamp(21px,2vw,26px)] leading-tight font-bold text-cielo">{sitio.eslogan}</p>
           <p className="mt-4 max-w-[36ch] text-xl font-medium">
-            Chatbots de WhatsApp, páginas web y tareas que se hacen solas, para empresas de cualquier sector.
+            Chatbots de WhatsApp y páginas web para empresas de cualquier sector. Desde Manizales, crecemos juntos con tecnología.
           </p>
           <div className="relative z-1 mt-7 flex flex-wrap gap-3 max-md:flex-col max-md:items-start">
             <a href="#contacto" className="boton boton-azul">Quiero automatizar</a>

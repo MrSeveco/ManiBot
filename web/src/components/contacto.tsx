@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
-import { negocios } from "@/lib/negocios";
-import { redactar, servicios, type ServicioId } from "@/lib/servicios";
+import { opcionesServicio, redactar, type ServicioId } from "@/lib/servicios";
 import { enlaceWhatsApp, sitio } from "@/lib/sitio";
+import { enviarSolicitud, validar } from "@/lib/solicitud";
+import { BuscadorNegocio } from "./buscador-negocio";
 import { useSitio } from "./estado-sitio";
 
 function LogoWhatsApp() {
@@ -15,54 +17,74 @@ function LogoWhatsApp() {
   );
 }
 
-export function Contacto() {
-  const { servicioId, elegirServicio } = useSitio();
-  const [tipo, setTipo] = useState(negocios[0].tipo);
-  const [propio, setPropio] = useState<string | null>(null);
-  const [aviso, setAviso] = useState("");
-  const mensaje = propio ?? redactar(servicioId, tipo);
+type Estado = "listo" | "enviando" | "enviada" | "fallo";
 
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(mensaje);
-      setAviso("Mensaje copiado.");
-    } catch {
-      setAviso("No se pudo copiar. Selecciona el texto y cópialo.");
-    }
+export function Contacto() {
+  const { servicioId, elegirServicio, tipoElegido, elegirNegocio, detalle, escribirDetalle } = useSitio();
+  const [nombre, setNombre] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [autoriza, setAutoriza] = useState(false);
+  const [estado, setEstado] = useState<Estado>("listo");
+  const [error, setError] = useState("");
+
+  async function enviar(e: React.FormEvent) {
+    e.preventDefault();
+    if (estado === "enviando") return;
+    const r = validar({ servicio: servicioId, negocio: tipoElegido, detalle, nombre, whatsapp, autoriza, origen: "formulario" });
+    if ("error" in r) return setError(r.error);
+    setError("");
+    setEstado("enviando");
+    setEstado((await enviarSolicitud(r.solicitud)) ? "enviada" : "fallo");
   }
+
+  const enlace = (
+    <a href={enlaceWhatsApp(sitio.whatsapp, redactar(servicioId, tipoElegido, detalle))} target="_blank" rel="noopener" className="boton boton-blanco gap-2.5">
+      <LogoWhatsApp />
+      Escribir por WhatsApp
+    </a>
+  );
 
   return (
     <section id="contacto" className="franja bg-cielo text-white">
       <div className="contenedor grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1.1fr_.9fr]">
         <Image src="/marca/eslogan.svg" alt={sitio.eslogan} width={1400} height={1000} className="h-auto w-full" />
-        <div>
+        <div id="contacto-formulario">
           <h2 className="titulo-2">Cuéntanos de tu negocio</h2>
-          <label className="mt-5 block font-bold">
-            ¿Qué necesitas?
-            <select id="contacto-servicio" value={servicioId} onChange={(e) => elegirServicio(e.target.value as ServicioId)} className="campo campo-lista">
-              {servicios.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-              <option value="asesoria">No sé, quiero que me orienten</option>
-            </select>
-          </label>
-          <label className="mt-4 block font-bold">
-            ¿Qué tipo de negocio tienes?
-            <select id="contacto-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className="campo campo-lista">
-              {[...negocios.map((n) => n.tipo), "Otro"].map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </label>
-          <label className="mt-4 block font-bold">
-            Tu mensaje
-            <textarea id="contacto-mensaje" rows={4} value={mensaje} onChange={(e) => setPropio(e.target.value)} className="campo" />
-          </label>
-          {sitio.whatsapp ? (
-            <a href={enlaceWhatsApp(sitio.whatsapp, mensaje)} target="_blank" rel="noopener" className="boton boton-blanco mt-5 gap-2.5">
-              <LogoWhatsApp />
-              Escribir por WhatsApp
-            </a>
+          {estado === "enviada" ? (
+            <div role="status" className="mt-5">
+              <p className="text-xl font-semibold">¡Listo! Recibimos tu solicitud y te escribiremos por WhatsApp.</p>
+              <button type="button" onClick={() => { setEstado("listo"); escribirDetalle(""); }} className="boton boton-blanco mt-5">Enviar otra solicitud</button>
+            </div>
           ) : (
-            <button type="button" onClick={copiar} className="boton boton-blanco mt-5">Copiar mensaje</button>
+            <form noValidate onSubmit={enviar} className="mt-5 grid gap-4">
+              <label className="block font-bold">
+                ¿Qué necesitas?
+                <select value={servicioId} onChange={(e) => elegirServicio(e.target.value as ServicioId)} className="campo campo-lista">
+                  {opcionesServicio.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+                </select>
+              </label>
+              <BuscadorNegocio etiqueta="¿Qué tipo de negocio tienes?" valor={tipoElegido} alElegir={elegirNegocio} />
+              <label className="block font-bold">
+                {servicioId === "otra" ? "¿Qué quieres automatizar?" : "Cuéntanos más (opcional)"}
+                <textarea rows={3} maxLength={1500} value={detalle} onChange={(e) => escribirDetalle(e.target.value)} className="campo" />
+              </label>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block font-bold">Tu nombre<input autoComplete="name" maxLength={80} value={nombre} onChange={(e) => setNombre(e.target.value)} className="campo" /></label>
+                <label className="block font-bold">Tu WhatsApp<input type="tel" autoComplete="tel" maxLength={25} value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="campo" /></label>
+              </div>
+              <label className="flex items-start gap-3">
+                <input type="checkbox" checked={autoriza} onChange={(e) => setAutoriza(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-noche" />
+                <span>Autorizo a ManiBot a usar estos datos para contactarme, según la <Link href="/politica-de-datos/" className="font-semibold underline underline-offset-4">política de datos</Link>.</span>
+              </label>
+              <p role="alert" className="font-semibold empty:hidden">
+                {error || (estado === "fallo" ? "No pudimos enviar tu solicitud. Escríbenos por WhatsApp: el mensaje ya está listo." : "")}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {estado !== "fallo" && <button className="boton bg-noche text-white hover:bg-[#23285f]">{estado === "enviando" ? "Enviando…" : "Enviar solicitud"}</button>}
+                {enlace}
+              </div>
+            </form>
           )}
-          <p role="status" className="mt-3 font-semibold">{aviso || (sitio.whatsapp ? "" : "Borrador: falta poner el número de WhatsApp de ManiBot.")}</p>
         </div>
       </div>
     </section>

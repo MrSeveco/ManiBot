@@ -13,7 +13,8 @@ const secciones: [string, string[]][] = [
     `Responsable: ${dato(legal.responsable)}. NIT: ${dato(legal.nit)}. Dirección: ${dato(legal.direccion)}. Correo: ${dato(legal.correo)}.`,
   ]],
   ["Qué datos usamos", [
-    "Esta página no te pide registro ni guarda lo que escribes en la demostración.",
+    "La demostración del chatbot no guarda ni envía lo que escribes.",
+    "Si envías una solicitud en el formulario o por el asistente de la página, recibimos por correo tu nombre, tu número de WhatsApp, tu tipo de negocio y lo que nos cuentes. Solo se envía si lo autorizas.",
     "Si nos escribes por WhatsApp, recibimos tu número, tu nombre de perfil y lo que nos cuentes de tu negocio.",
   ]],
   ["Para qué los usamos", [
@@ -25,7 +26,7 @@ const secciones: [string, string[]][] = [
     "Si escribiste a un negocio que usa ManiBot, dirige tu solicitud a ese negocio. Le ayudaremos a atenderla.",
   ]],
   ["Con quién se comparten", [
-    "Usamos proveedores para prestar el servicio: WhatsApp (Meta), alojamiento de servidores e inteligencia artificial. Pueden procesar datos fuera de Colombia.",
+    "Usamos proveedores para prestar el servicio: WhatsApp (Meta), alojamiento de la página y de servidores, envío de correos e inteligencia artificial. Pueden procesar datos fuera de Colombia.",
   ]],
   ["Tus derechos", [
     "Puedes conocer, actualizar, corregir y pedir que borremos tus datos, solicitar prueba de tu autorización, saber cómo los usamos y retirar el permiso.",

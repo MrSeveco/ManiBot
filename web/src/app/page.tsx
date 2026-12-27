@@ -1,3 +1,4 @@
+import { BotManiBot } from "@/components/bot-manibot";
 import { Contacto } from "@/components/contacto";
 import { EstadoSitio } from "@/components/estado-sitio";
 import { Encabezado } from "@/components/encabezado";
@@ -23,7 +24,7 @@ export default function Inicio() {
           <div className="contenedor">
             <h2 className="titulo-2">El chatbot se acomoda a cada negocio</h2>
             <p className="mt-4 max-w-[60ch] text-[19px] text-suave">
-              Elige uno y conversa con él. Si el tuyo no está, se arma con las mismas piezas.
+              Busca el tuyo y conversa con un ejemplo. Si no está, escríbelo: también se puede.
             </p>
             <ListaNegocios />
             <Piezas />
@@ -37,6 +38,7 @@ export default function Inicio() {
         <Homenaje />
       </main>
       <PiePagina />
+      <BotManiBot />
     </EstadoSitio>
   );
 }

@@ -28,7 +28,7 @@ export function Plan() {
         </div>
         <ul className="mt-6 list-disc space-y-2 pl-5 text-suave">
           {precio.definidos && <li>{precio.nota} Una conversación son todos los mensajes con una persona en 24 horas.</li>}
-          <li>Las páginas web y las demás automatizaciones se cotizan según lo que necesites.</li>
+          <li>Las páginas web se cotizan según lo que necesites. El dominio lo ponemos nosotros.</li>
           <li>Meta cobra algunos mensajes aparte. Los pagas en tu propia cuenta de WhatsApp.</li>
         </ul>
       </div>
