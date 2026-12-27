@@ -1,5 +1,6 @@
 import type { Mensaje } from "./motor";
-import { nombreServicio, opcionesServicio, type ServicioId } from "./servicios";
+import { nombreServicio, opcionesServicio, redactar, type ServicioId } from "./servicios";
+import { sitio } from "./sitio";
 import { validar, type Solicitud } from "./solicitud";
 
 /** El bot de ManiBot en la página. Contesta con respuestas aprobadas, sin inteligencia artificial, y toma solicitudes. */
@@ -44,7 +45,8 @@ const respuestas: [RegExp, string][] = [
 
 const pide = /\b(pedir|contratar|solicit\w*|me interesa|quiero|necesito|comprar)\b/;
 
-export function asistir(estado: EstadoAsistente, entrada: string): RespuestaAsistente {
+/** Con `porCorreo` pide nombre, número y autorización; sin él, deja el mensaje listo para WhatsApp. */
+export function asistir(estado: EstadoAsistente, entrada: string, porCorreo = sitio.avisosPorCorreo): RespuestaAsistente {
   const texto = plano(entrada);
   const cerrar = (...mensajes: Mensaje[]): RespuestaAsistente => ({ mensajes, estado: ASISTENTE_INICIAL, opciones: menuAsistente });
   const preguntar = (campo: Campo, datos: Partial<Solicitud>, aviso = ""): RespuestaAsistente => ({
@@ -74,6 +76,12 @@ export function asistir(estado: EstadoAsistente, entrada: string): RespuestaAsis
         return preguntar("autoriza", datos, `Este es el resumen:\n• ${nombreServicio(s.servicio)}\n• ${s.negocio}\n• ${s.detalle}\n• ${s.nombre}\n• +${s.whatsapp}\n\n${preguntas.autoriza}`);
       }
     }
+    if (campo === "detalle" && !porCorreo)
+      return cerrar({
+        de: "bot",
+        texto: "Listo. Envíanos tu solicitud por WhatsApp: el mensaje ya está escrito.",
+        enlace: redactar(datos.servicio!, datos.negocio!, datos.detalle),
+      });
     return preguntar(orden[orden.indexOf(campo) + 1], datos);
   }
 

@@ -29,7 +29,7 @@ export function Contacto() {
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
-    if (estado === "enviando") return;
+    if (!sitio.avisosPorCorreo || estado === "enviando") return;
     const r = validar({ servicio: servicioId, negocio: tipoElegido, detalle, nombre, whatsapp, autoriza, origen: "formulario" });
     if ("error" in r) return setError(r.error);
     setError("");
@@ -68,19 +68,23 @@ export function Contacto() {
                 {servicioId === "otra" ? "¿Qué quieres automatizar?" : "Cuéntanos más (opcional)"}
                 <textarea rows={3} maxLength={1500} value={detalle} onChange={(e) => escribirDetalle(e.target.value)} className="campo" />
               </label>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block font-bold">Tu nombre<input autoComplete="name" maxLength={80} value={nombre} onChange={(e) => setNombre(e.target.value)} className="campo" /></label>
-                <label className="block font-bold">Tu WhatsApp<input type="tel" autoComplete="tel" maxLength={25} value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="campo" /></label>
-              </div>
-              <label className="flex items-start gap-3">
-                <input type="checkbox" checked={autoriza} onChange={(e) => setAutoriza(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-noche" />
-                <span>Autorizo a ManiBot a usar estos datos para contactarme, según la <Link href="/politica-de-datos/" className="font-semibold underline underline-offset-4">política de datos</Link>.</span>
-              </label>
+              {sitio.avisosPorCorreo && (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="block font-bold">Tu nombre<input autoComplete="name" maxLength={80} value={nombre} onChange={(e) => setNombre(e.target.value)} className="campo" /></label>
+                    <label className="block font-bold">Tu WhatsApp<input type="tel" autoComplete="tel" maxLength={25} value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="campo" /></label>
+                  </div>
+                  <label className="flex items-start gap-3">
+                    <input type="checkbox" checked={autoriza} onChange={(e) => setAutoriza(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-noche" />
+                    <span>Autorizo a ManiBot a usar estos datos para contactarme, según la <Link href="/politica-de-datos/" className="font-semibold underline underline-offset-4">política de datos</Link>.</span>
+                  </label>
+                </>
+              )}
               <p role="alert" className="font-semibold empty:hidden">
                 {error || (estado === "fallo" ? "No pudimos enviar tu solicitud. Escríbenos por WhatsApp: el mensaje ya está listo." : "")}
               </p>
               <div className="flex flex-wrap gap-3">
-                {estado !== "fallo" && <button className="boton bg-noche text-white hover:bg-[#23285f]">{estado === "enviando" ? "Enviando…" : "Enviar solicitud"}</button>}
+                {sitio.avisosPorCorreo && estado !== "fallo" && <button className="boton bg-noche text-white hover:bg-[#23285f]">{estado === "enviando" ? "Enviando…" : "Enviar solicitud"}</button>}
                 {enlace}
               </div>
             </form>

@@ -3,7 +3,7 @@ import { ASISTENTE_INICIAL, asistir, menuAsistente } from "./asistente";
 
 const di = (t: string) => asistir(ASISTENTE_INICIAL, t);
 const conversar = (...textos: string[]) =>
-  textos.reduce((r, t) => asistir(r.estado, t), { mensajes: [], estado: ASISTENTE_INICIAL, opciones: [] } as ReturnType<typeof asistir>);
+  textos.reduce((r, t) => asistir(r.estado, t, true), { mensajes: [], estado: ASISTENTE_INICIAL, opciones: [] } as ReturnType<typeof asistir>);
 
 describe("bot de ManiBot", () => {
   it.each([
@@ -25,9 +25,9 @@ describe("bot de ManiBot", () => {
     const r = conversar(...pasos);
     expect(r.enviar).toBeUndefined();
     expect(r.mensajes[0].texto).toContain("+573000000000");
-    expect(asistir(r.estado, "No").enviar).toBeUndefined();
-    expect(asistir(r.estado, "tal vez").estado.campo).toBe("autoriza");
-    expect(asistir(r.estado, "Sí, autorizo").enviar).toEqual({
+    expect(asistir(r.estado, "No", true).enviar).toBeUndefined();
+    expect(asistir(r.estado, "tal vez", true).estado.campo).toBe("autoriza");
+    expect(asistir(r.estado, "Sí, autorizo", true).enviar).toEqual({
       servicio: "otra", negocio: "Panadería", detalle: "Enviar recibos", nombre: "Persona de prueba", whatsapp: "573000000000", autoriza: true, origen: "bot",
     });
   });
@@ -36,5 +36,12 @@ describe("bot de ManiBot", () => {
     const r = conversar("Quiero un chatbot", "Hotel", "Responder reservas", "Ana", "12345");
     expect(r.estado.campo).toBe("whatsapp");
     expect(asistir(r.estado, "Cancelar").estado).toEqual(ASISTENTE_INICIAL);
+  });
+  it("sin correo activo no pide datos personales y deja el mensaje para WhatsApp", () => {
+    let r = di("Quiero una página web");
+    for (const t of ["Hotel", "Mostrar habitaciones"]) r = asistir(r.estado, t, false);
+    expect(r.estado).toEqual(ASISTENTE_INICIAL);
+    expect(r.enviar).toBeUndefined();
+    expect(r.mensajes[0].enlace).toBe("Hola, ManiBot. Tengo este tipo de negocio: hotel, y quiero una página web. Mostrar habitaciones");
   });
 });

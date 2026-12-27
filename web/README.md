@@ -45,7 +45,7 @@ La carpeta `out/` queda lista para publicar. En Cloudflare Pages: directorio ra�
 
 El formulario y el bot de ManiBot envían cada solicitud a `/api/solicitud`, una función de Cloudflare Pages que manda el correo con [Resend](https://resend.com). Está en `functions/api/solicitud.ts`.
 
-Se activa con dos secretos de Cloudflare. Nunca van en el código:
+Hoy está apagado: `avisosPorCorreo` está en `false` en `src/lib/sitio.ts` y las solicitudes salen por WhatsApp. Para activarlo, completa la política de datos, ponlo en `true` y guarda dos secretos en Cloudflare. Nunca van en el código:
 
 ```bash
 npx wrangler pages secret put RESEND_API_KEY --project-name manibot

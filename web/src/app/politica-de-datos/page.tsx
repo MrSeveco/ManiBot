@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PiePagina } from "@/components/pie-pagina";
-import { legal } from "@/lib/sitio";
+import { legal, sitio } from "@/lib/sitio";
 
 export const metadata: Metadata = { title: "Política de datos" };
 
@@ -14,7 +14,7 @@ const secciones: [string, string[]][] = [
   ]],
   ["Qué datos usamos", [
     "La demostración del chatbot no guarda ni envía lo que escribes.",
-    "Si envías una solicitud en el formulario o por el asistente de la página, recibimos por correo tu nombre, tu número de WhatsApp, tu tipo de negocio y lo que nos cuentes. Solo se envía si lo autorizas.",
+    ...(sitio.avisosPorCorreo ? ["Si envías una solicitud en el formulario o por el asistente de la página, recibimos por correo tu nombre, tu número de WhatsApp, tu tipo de negocio y lo que nos cuentes. Solo se envía si lo autorizas."] : []),
     "Si nos escribes por WhatsApp, recibimos tu número, tu nombre de perfil y lo que nos cuentes de tu negocio.",
   ]],
   ["Para qué los usamos", [

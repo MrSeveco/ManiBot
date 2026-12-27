@@ -70,7 +70,7 @@ export function Chat<E>({ nombre, etiqueta, inicio, estadoInicial, opcionesInici
           <div key={i} className={`max-w-[86%] rounded-[18px] px-3.5 py-2.5 wrap-anywhere whitespace-pre-line ${burbuja[m.de]}`}>
             {m.texto}
             {m.enlace && (
-              <a href={enlaceWhatsApp(sitio.whatsapp, "Hola, ManiBot. Vengo de la página web.")} target="_blank" rel="noopener" className="mt-1 block py-2 font-bold text-cielo underline underline-offset-4">Escribir por WhatsApp</a>
+              <a href={enlaceWhatsApp(sitio.whatsapp, typeof m.enlace === "string" ? m.enlace : "Hola, ManiBot. Vengo de la página web.")} target="_blank" rel="noopener" className="mt-1 block py-2 font-bold text-cielo underline underline-offset-4">Escribir por WhatsApp</a>
             )}
           </div>
         ))}

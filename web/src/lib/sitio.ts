@@ -9,6 +9,11 @@ export const sitio = {
   url: "",
   /** Con indicativo y sin signos: 57 + los 10 dígitos. Vacío hasta definir el número. */
   whatsapp: "573044738080",
+  /**
+   * En false, el formulario y el bot envían la solicitud por WhatsApp y no piden datos personales.
+   * Pasa a true cuando los secretos del correo estén en Cloudflare (ver README) y la política de datos esté completa.
+   */
+  avisosPorCorreo: false as boolean,
   redes: [
     ["Instagram", "https://www.instagram.com/manibot_/"],
     ["Facebook", "https://www.facebook.com/profile.php?id=61597586385644"],
