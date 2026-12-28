@@ -24,7 +24,7 @@ export default function Inicio() {
           <div className="contenedor">
             <h2 className="titulo-2">El chatbot se acomoda a cada negocio</h2>
             <p className="mt-4 max-w-[60ch] text-[19px] text-suave">
-              Busca el tuyo y conversa con un ejemplo. Si no está, escríbelo: también se puede.
+              Busca el tuyo y cuéntanos qué necesitas. Si no está, escríbelo: también se puede.
             </p>
             <ListaNegocios />
             <Piezas />

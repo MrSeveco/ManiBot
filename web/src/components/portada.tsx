@@ -1,6 +1,5 @@
 import { Dibujo } from "./cabina";
 import { sitio } from "@/lib/sitio";
-import { Demostracion } from "./demostracion";
 
 function Paisaje() {
   return (
@@ -32,10 +31,10 @@ function CabinaCelular() {
 
 export function Portada() {
   return (
-    <section id="inicio" className="relative overflow-clip bg-arrebol text-noche lg:min-h-[calc(21vw+610px)]">
+    <section id="inicio" className="relative overflow-clip bg-arrebol text-noche min-h-[580px] sm:min-h-[640px] lg:min-h-[calc(21vw+610px)]">
       <Paisaje />
-      <div className="contenedor relative grid items-start gap-x-9 gap-y-9 pt-6 pb-14 md:grid-cols-2 md:pt-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-20">
-        <div className="md:pt-10">
+      <div className="contenedor relative pt-6 pb-48 sm:pb-56 md:pt-8 md:pb-64 lg:pb-14">
+        <div className="max-w-[640px] md:pt-10">
           <h1 className="text-[clamp(36px,4.6vw,60px)]">Automatiza tu negocio con inteligencia artificial</h1>
           <p className="mt-4 font-titulo text-[clamp(21px,2vw,26px)] leading-tight font-bold text-cielo">{sitio.eslogan}</p>
           <p className="mt-4 max-w-[36ch] text-xl font-medium">
@@ -47,7 +46,6 @@ export function Portada() {
           </div>
           <CabinaCelular />
         </div>
-        <Demostracion />
       </div>
     </section>
   );

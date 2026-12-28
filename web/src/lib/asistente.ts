@@ -35,7 +35,7 @@ const respuestas: [RegExp, string][] = [
   [/\b(mi numero|mismo numero|conservar)\b/, "Depende de cómo uses hoy tu número. Lo revisamos antes de instalar para que no pierdas conversaciones."],
   [/\b(donde|ubicad\w*|ubicacion|quedan|ciudad|manizales|direccion)\b/, "Somos de Manizales, Colombia. De ahí viene el «Mani» de nuestro nombre."],
   [/\b(paginas?|web|sitio|tienda en linea|internet)\b/, "Hacemos páginas web rápidas y listas para el celular. Nos encargamos del diseño, el dominio y la publicación, y lo que lleva lo definimos contigo."],
-  [/\b(chatbots?|bots?|whatsapp|asistente|responde\w*)\b/, "Nuestro chatbot atiende el WhatsApp de tu negocio: responde preguntas, muestra precios y recibe pedidos, citas o cotizaciones. Arriba en la página puedes probar uno."],
+  [/\b(chatbots?|bots?|whatsapp|asistente|responde\w*)\b/, "Nuestro chatbot atiende el WhatsApp de tu negocio: responde preguntas, muestra precios y recibe pedidos, citas o cotizaciones."],
   [/\b(otra|otro|diferente|automatiz\w*|facturas?|inventario|informes?|excel|correos?)\b/, "Si buscas otra automatización, cuéntanos la idea y la analizamos contigo. Toca «Pedir un servicio» y elige «Otra automatización»."],
   [/\b(negocios?|empresas?|sirve\w*|sector|tipo)\b/, "Trabajamos con micro, pequeñas y medianas empresas de cualquier sector. Lo revisamos contigo antes de cobrarte."],
   [/\b(que hacen|servicios?|ofrecen|que es|quienes son|ayudan?|hacen)\b/, "Ayudamos a micro, pequeñas y medianas empresas a crecer con tecnología. Hacemos chatbots de WhatsApp y páginas web, y si buscas otra automatización, la analizamos."],

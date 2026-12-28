@@ -18,7 +18,7 @@ type Valor = {
 const Contexto = createContext<Valor | null>(null);
 const ejemplo = negocios.find((n) => n.id === "restaurante")!;
 
-/** Une el buscador, la demostración, los servicios y el formulario: lo que se elige en uno se refleja en los demás. */
+/** Une el buscador, los servicios y el formulario: lo que se elige en uno se refleja en los demás. */
 export function EstadoSitio({ children }: { children: React.ReactNode }) {
   const [elegido, elegirNegocio] = useState<Negocio | null>(null);
   const [servicioId, elegirServicio] = useState<ServicioId>("chatbot");
