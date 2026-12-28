@@ -7,7 +7,6 @@ import { ListaNegocios } from "@/components/lista-negocios";
 import { Panel } from "@/components/panel";
 import { Pasos } from "@/components/pasos";
 import { PiePagina } from "@/components/pie-pagina";
-import { Piezas } from "@/components/piezas";
 import { Plan } from "@/components/plan";
 import { Portada } from "@/components/portada";
 import { Preguntas } from "@/components/preguntas";
@@ -27,7 +26,6 @@ export default function Inicio() {
               Adaptamos cada chatbot y cada solución a la forma en que atiendes hoy, sin importar el sector. Trabajamos con negocios de:
             </p>
             <ListaNegocios />
-            <Piezas />
           </div>
         </section>
         <Pasos />
