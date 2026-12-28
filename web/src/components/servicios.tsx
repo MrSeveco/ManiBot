@@ -4,7 +4,7 @@ import { servicios } from "@/lib/servicios";
 import { useSitio } from "./estado-sitio";
 
 export function Servicios() {
-  const { elegirServicio, detalle, escribirDetalle } = useSitio();
+  const { elegirServicio } = useSitio();
   return (
     <section id="servicios" className="franja">
       <div className="contenedor">
@@ -21,20 +21,13 @@ export function Servicios() {
             </div>
           ))}
         </div>
-        <form className="mt-14 grid items-center gap-x-16 gap-y-6 rounded-[26px] bg-arrebol p-6 text-noche sm:p-9 lg:grid-cols-2"
-          onSubmit={(e) => { e.preventDefault(); elegirServicio("otra"); document.getElementById("contacto-formulario")?.scrollIntoView(); }}>
-          <div>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-[26px] bg-arrebol p-6 text-noche sm:p-9">
+          <div className="max-w-[60ch]">
             <h3 className="text-[clamp(26px,2.6vw,34px)]">¿Buscas una automatización diferente?</h3>
             <p className="mt-3 text-[19px]">Escríbenos qué tarea te quita tiempo. La analizamos y te decimos si la podemos hacer.</p>
           </div>
-          <div>
-            <label className="block font-bold">
-              ¿Qué te gustaría automatizar?
-              <textarea rows={3} required maxLength={1500} value={detalle} onChange={(e) => escribirDetalle(e.target.value)} className="campo" placeholder="Por ejemplo: enviar recibos a mis clientes" />
-            </label>
-            <button className="boton boton-azul mt-4">Contar mi idea</button>
-          </div>
-        </form>
+          <a href="#contacto-formulario" onClick={() => elegirServicio("otra")} className="boton boton-azul shrink-0">Contar mi idea</a>
+        </div>
       </div>
     </section>
   );

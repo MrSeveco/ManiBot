@@ -7,7 +7,7 @@ export const servicios = [
   },
   {
     id: "web", nombre: "Página web", pedido: "una página web",
-    texto: "Una página rápida y bonita en cualquier celular, que lleva a tus clientes a WhatsApp. Nos encargamos del diseño, el dominio y la publicación.",
+    texto: "Una página profesional y llamativa, que lleva a tus clientes a querer comprar. Nos encargamos del diseño, el dominio y la publicación.",
     accion: "Quiero una página web",
   },
 ] as const;
