@@ -13,7 +13,7 @@ export function Homenaje() {
             Manizales nos enseñó a levantarnos y salir adelante. Por eso ponemos la tecnología al servicio de cada negocio, para que crezcamos juntos.
           </p>
         </div>
-        <Image src="/marca/catedral.svg" alt="La Catedral de Manizales, con una torre recostada sobre la torre central" width={382} height={324} className="mx-auto h-auto w-full max-w-[382px]" />
+        <Image src="/marca/catedral.svg" alt="La Catedral de Manizales, con una torre recostada sobre la torre central" width={382} height={324} className="mx-auto h-auto w-full max-w-[250px] sm:max-w-[320px] md:max-w-[382px]" />
       </div>
     </section>
   );

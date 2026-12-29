@@ -23,11 +23,12 @@
 
 @layer base {
   :root { color-scheme: light dark; }
-  :root[data-theme="light"] { color-scheme: light; }
-  :root[data-theme="dark"] { color-scheme: dark; }
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body { background: var(--color-fondo); color: var(--color-tinta); font-size: 17px; line-height: 1.55; overflow-x: clip; }
+  body { background: var(--color-fondo); color: var(--color-tinta); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+  @media (min-width: 640px) { body { font-size: 17px; } }
+  p { text-wrap: pretty; }
   h1, h2, h3 { font-family: var(--font-titulo); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  a, button, summary, select { touch-action: manipulation; }
   button, summary, select { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-atardecer); outline-offset: 3px; }
 }
@@ -43,7 +44,8 @@
 @utility boton {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 50px; padding: 10px 24px; border-radius: 25px;
-  font-weight: 700; text-align: center; transition: background-color 0.15s;
+  font-weight: 700; text-align: center; transition: background-color 0.15s, transform 0.1s;
+  &:active { transform: scale(0.98); }
 }
 @utility boton-azul { background: var(--color-cielo); color: #fff; &:hover { background: var(--color-cielo-hondo); } }
 @utility boton-blanco { background: #fff; color: var(--color-noche); &:hover { background: var(--color-niebla); } }
