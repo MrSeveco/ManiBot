@@ -17,6 +17,8 @@ import { pesos } from "@/lib/sitio";
 import { Cabina } from "./cabina";
 import { useSitio } from "./estado-sitio";
 
+type MensajeConId = MensajeDemo & { id: number };
+
 const badgeEstado: Record<EstadoTicket, { texto: string; clase: string }> = {
   en_curso: { texto: "En curso", clase: "bg-bruma text-tinta" },
   confirmado: { texto: "Confirmado", clase: "bg-[#dcfce7] text-[#14532d]" },
@@ -25,25 +27,37 @@ const badgeEstado: Record<EstadoTicket, { texto: string; clase: string }> = {
 
 const barrasAudio = [6, 12, 18, 10, 22, 14, 8, 20, 16, 10, 24, 12, 8, 16, 12, 6];
 
+/** Altura común del chat y del panel: se adapta al alto de la pantalla para que no haya saltos al escribir. */
+const ALTURA = "h-[clamp(460px,calc(100svh-190px),600px)] lg:h-[600px]";
+
 function horaActual() {
   return new Intl.DateTimeFormat("es-CO", { hour: "numeric", minute: "2-digit" }).format(new Date());
 }
 
+function IconoMicrofono({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 10a7 7 0 0 0 14 0M12 17v4" />
+    </svg>
+  );
+}
+
 function BurbujaAudio({ duracion, transcripcion, transcribiendo }: { duracion: string; transcripcion: string; transcribiendo: boolean }) {
   return (
-    <div className="min-w-[210px]">
+    <div className="w-[min(240px,64vw)]">
       <div className="flex items-center gap-2.5">
         <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/20">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
             <path d="M8 5.5v13l10-6.5-10-6.5Z" />
           </svg>
         </span>
-        <div className="flex h-6 flex-1 items-center gap-[3px]" aria-hidden="true">
+        <div className="flex h-6 min-w-0 flex-1 items-center justify-between" aria-hidden="true">
           {barrasAudio.map((h, i) => (
             <span key={i} className="w-[3px] rounded-full bg-white/85" style={{ height: `${h}px` }} />
           ))}
         </div>
-        <span className="text-[12px] font-semibold opacity-90">{duracion}</span>
+        <span className="shrink-0 text-[12px] font-semibold opacity-90">{duracion}</span>
       </div>
       <p className="mt-2 border-t border-white/20 pt-1.5 text-[13px] italic opacity-95">
         {transcribiendo ? "Transcribiendo nota de voz…" : `«${transcripcion}»`}
@@ -59,7 +73,7 @@ export function Panel() {
   const modo = obtenerModo(modoId);
 
   const [estado, setEstado] = useState<EstadoDemo>(() => crearEstadoInicial("pedidos"));
-  const [mensajes, setMensajes] = useState<(MensajeDemo & { id: number })[]>(() => [{ id: 1, de: "bot", texto: obtenerModo("pedidos").saludo }]);
+  const [mensajes, setMensajes] = useState<MensajeConId[]>(() => [{ id: 1, de: "bot", texto: obtenerModo("pedidos").saludo }]);
   const [opciones, setOpciones] = useState<string[]>(() => opcionesIniciales(obtenerModo("pedidos")));
   const [texto, setTexto] = useState("");
   const [escribiendo, setEscribiendo] = useState(false);
@@ -162,75 +176,72 @@ export function Panel() {
   }
 
   const chipAudio = modo.chips.find((c) => c.esAudio);
+  const hayRegistros = estado.registros.length > 0;
 
   return (
     <section id="demo" className="franja bg-bruma">
       <div className="contenedor">
-        <div className="max-w-[68ch]">
+        <div className="max-w-[60ch]">
           <h2 className="titulo-2">Pruébalo en vivo: cliente y dueño a la vez</h2>
           <p className="mt-4 text-[19px] text-suave">
-            Elige un tipo de atención y escribe un mensaje real o prueba una nota de voz. Mira cómo el asistente responde y actualiza tu panel al instante.
+            Escribe como un cliente y mira cómo el asistente responde y actualiza el panel del negocio al instante.
           </p>
         </div>
 
-        {/* Selector de 3 modos universales */}
-        <div role="tablist" aria-label="Tipo de atención para probar" className="mt-8 grid gap-3 sm:grid-cols-3">
-          {modosDemo.map((m) => {
-            const activo = m.id === modoId;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                role="tab"
-                aria-selected={activo}
-                onClick={() => cambiarModo(m.id)}
-                className={`rounded-[20px] border-2 px-5 py-3.5 text-left transition-colors ${
-                  activo
-                    ? "border-cielo bg-cielo text-white"
-                    : "border-linea bg-tarjeta text-tinta hover:border-cielo"
-                }`}
-              >
-                <span className="block font-titulo text-[20px] font-bold leading-tight">{m.etiqueta}</span>
-                <span className={`mt-1 block text-[14px] ${activo ? "text-white/90" : "text-suave"}`}>
-                  {m.rubro}
-                </span>
-              </button>
-            );
-          })}
+        {/* Controles: tipo de atención + mensajes de prueba */}
+        <div className="mt-8 flex flex-col gap-x-6 gap-y-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div role="tablist" aria-label="Tipo de atención para probar" className="grid grid-cols-3 gap-1 rounded-full border-2 border-linea bg-tarjeta p-1 sm:inline-grid">
+              {modosDemo.map((m) => {
+                const activo = m.id === modoId;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activo}
+                    onClick={() => cambiarModo(m.id)}
+                    className={`min-h-11 rounded-full px-3 text-[15px] font-bold transition-colors sm:px-6 ${
+                      activo ? "bg-cielo text-white" : "text-tinta hover:bg-bruma"
+                    }`}
+                  >
+                    {m.etiqueta}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 pl-1 text-[14px] text-suave">Ejemplo: {modo.rubro.toLowerCase()}</p>
+          </div>
+
+          <div className="min-w-0">
+            <p className="mb-2 text-[14px] font-bold text-suave">Prueba en 1 toque</p>
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+              {modo.chips.map((chip) => (
+                <button
+                  key={chip.etiqueta}
+                  type="button"
+                  disabled={escribiendo}
+                  onClick={() => enviar(chip.texto, chip.esAudio ? { duracion: chip.duracion ?? "0:06" } : undefined)}
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-linea bg-tarjeta px-4 text-[14px] font-semibold text-tinta transition-colors hover:border-cielo hover:text-enlace disabled:opacity-50"
+                >
+                  {chip.esAudio && <IconoMicrofono className="size-4 text-atardecer" />}
+                  <span>{chip.etiqueta}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Chips de prueba rápida en 1 toque */}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[14px] font-bold text-suave">Prueba en 1 toque:</span>
-          {modo.chips.map((chip) => (
-            <button
-              key={chip.etiqueta}
-              type="button"
-              disabled={escribiendo}
-              onClick={() => enviar(chip.texto, chip.esAudio ? { duracion: chip.duracion ?? "0:06" } : undefined)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-linea bg-tarjeta px-3.5 py-1.5 text-[14px] font-semibold text-tinta transition-colors hover:border-cielo hover:text-enlace disabled:opacity-50"
-            >
-              {chip.esAudio && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 text-atardecer">
-                  <rect x="9" y="3" width="6" height="11" rx="3" />
-                  <path d="M5 10a7 7 0 0 0 14 0M12 17v4" />
-                </svg>
-              )}
-              <span>{chip.etiqueta}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Selector de vista en móvil/tablet */}
-        <div className="mt-5 grid grid-cols-2 gap-2 rounded-full border-2 border-linea bg-tarjeta p-1 lg:hidden">
+        {/* Alternar vista en celular y tableta */}
+        <div className="mt-5 grid grid-cols-2 gap-1 rounded-full border-2 border-linea bg-tarjeta p-1 lg:hidden">
           <button
             type="button"
             onClick={() => setVistaMovil("chat")}
-            className={`min-h-10 rounded-full text-[15px] font-bold transition-colors ${
+            className={`min-h-11 rounded-full text-[15px] font-bold transition-colors ${
               vistaMovil === "chat" ? "bg-cielo text-white" : "text-tinta"
             }`}
           >
-            Chat cliente
+            Chat del cliente
           </button>
           <button
             type="button"
@@ -238,38 +249,41 @@ export function Panel() {
               setVistaMovil("panel");
               setNovedadPanel(false);
             }}
-            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-full text-[15px] font-bold transition-colors ${
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full text-[15px] font-bold transition-colors ${
               vistaMovil === "panel" ? "bg-noche text-white" : "text-tinta"
             }`}
           >
-            <span>Panel dueño</span>
-            {estado.registros.length > 0 && (
-              <span className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] font-bold ${
-                novedadPanel ? "bg-atardecer text-noche" : vistaMovil === "panel" ? "bg-white/20 text-white" : "bg-bruma text-tinta"
-              }`}>
+            <span>Panel del dueño</span>
+            {hayRegistros && (
+              <span
+                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] font-bold ${
+                  novedadPanel ? "bg-atardecer text-noche" : vistaMovil === "panel" ? "bg-white/20 text-white" : "bg-bruma text-tinta"
+                }`}
+              >
                 {estado.registros.length}
               </span>
             )}
           </button>
         </div>
 
-        {/* Espacio principal: chat cliente + panel en vivo */}
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1.08fr_.92fr] lg:items-stretch">
-          {/* Chat del cliente */}
-          <div className={`${vistaMovil === "chat" ? "flex" : "hidden"} flex-col overflow-hidden rounded-[26px] border-2 border-linea bg-niebla text-noche lg:flex`}>
-            <div className="flex items-center gap-3 bg-cielo px-4 py-3 text-white">
-              <Cabina ojos={estado.botActivo ? "normal" : "piensa"} cuerpo="#fff" visor="#11143d" trazo="#fff" className="w-11 shrink-0" />
+        {/* Chat del cliente + panel del dueño con la misma altura */}
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <div
+            className={`${vistaMovil === "chat" ? "flex" : "hidden"} ${ALTURA} min-h-0 flex-col overflow-hidden rounded-3xl border-2 border-linea bg-niebla text-noche lg:flex`}
+          >
+            <div className="flex shrink-0 items-center gap-3 bg-cielo px-4 py-3 text-white">
+              <Cabina ojos={estado.botActivo ? "normal" : "piensa"} cuerpo="#fff" visor="#11143d" trazo="#fff" className="w-10 shrink-0" />
               <div className="min-w-0 flex-1 leading-tight">
                 <b className="block truncate text-[16px]">{modo.negocio}</b>
                 <span className="inline-flex items-center gap-1.5 text-[13px] text-white/90">
-                  <span className={`size-2 rounded-full ${estado.botActivo ? "bg-[#4ade80]" : "bg-arrebol"}`} aria-hidden="true" />
-                  {estado.botActivo ? "IA activa · asistente automático" : "En pausa · atiende una persona"}
+                  <span className={`size-2 shrink-0 rounded-full ${estado.botActivo ? "bg-[#4ade80]" : "bg-arrebol"}`} aria-hidden="true" />
+                  <span className="truncate">{estado.botActivo ? "Asistente automático" : "En pausa: atiende una persona"}</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => cambiarModo(modoId)}
-                className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-semibold transition-colors hover:bg-white/25"
+                className="min-h-9 shrink-0 rounded-full bg-white/15 px-3.5 text-[13px] font-semibold transition-colors hover:bg-white/25"
               >
                 Reiniciar
               </button>
@@ -280,12 +294,12 @@ export function Panel() {
               role="log"
               aria-label={`Conversación de prueba con ${modo.negocio}`}
               tabIndex={0}
-              className="flex h-[370px] flex-col gap-2.5 overflow-y-auto px-4 py-4 text-[15px] leading-snug sm:h-[410px]"
+              className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-4 py-4 text-[15px] leading-snug"
             >
               {mensajes.map((m) => {
                 if (m.de === "sistema") {
                   return (
-                    <div key={m.id} className="self-center rounded-full bg-arrebol px-3.5 py-1.5 text-center text-[13px] font-semibold text-noche">
+                    <div key={m.id} className="self-center rounded-full bg-arrebol px-3.5 py-1.5 text-center text-[13px] leading-snug font-semibold text-noche">
                       {m.texto}
                     </div>
                   );
@@ -293,18 +307,14 @@ export function Panel() {
                 return (
                   <div
                     key={m.id}
-                    className={`max-w-[88%] rounded-[18px] px-3.5 py-2.5 wrap-anywhere whitespace-pre-line ${
+                    className={`max-w-[85%] rounded-[18px] px-3.5 py-2.5 wrap-anywhere whitespace-pre-line ${
                       m.de === "cliente"
                         ? "self-end rounded-br-[4px] bg-cielo text-white"
                         : "self-start rounded-bl-[4px] bg-white text-noche"
                     }`}
                   >
                     {m.audio ? (
-                      <BurbujaAudio
-                        duracion={m.audio.duracion}
-                        transcripcion={m.audio.transcripcion}
-                        transcribiendo={transcribiendoId === m.id}
-                      />
+                      <BurbujaAudio duracion={m.audio.duracion} transcripcion={m.audio.transcripcion} transcribiendo={transcribiendoId === m.id} />
                     ) : (
                       m.texto
                     )}
@@ -322,14 +332,14 @@ export function Panel() {
             </div>
 
             {opciones.length > 0 && (
-              <div className="flex flex-wrap gap-2 px-3.5 pb-2.5">
+              <div className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {opciones.map((op) => (
                   <button
                     key={op}
                     type="button"
                     disabled={escribiendo}
                     onClick={() => enviar(op)}
-                    className="min-h-9 rounded-full border-2 border-cielo bg-white px-3.5 text-[14px] font-semibold text-cielo transition-colors hover:bg-[#dfe5ff] disabled:opacity-50"
+                    className="min-h-10 shrink-0 whitespace-nowrap rounded-full border-2 border-cielo bg-white px-4 text-[14px] font-semibold text-cielo transition-colors hover:bg-[#dfe5ff] disabled:opacity-50"
                   >
                     {op}
                   </button>
@@ -338,7 +348,7 @@ export function Panel() {
             )}
 
             <form
-              className="flex items-center gap-2 border-t border-[#c9d1fb] bg-white p-2.5"
+              className="flex shrink-0 items-center gap-2 border-t border-[#c9d1fb] bg-white p-2.5"
               onSubmit={(e) => {
                 e.preventDefault();
                 enviar(texto);
@@ -351,7 +361,7 @@ export function Panel() {
                 autoComplete="off"
                 aria-label="Escribe como un cliente"
                 placeholder="Escribe como un cliente…"
-                className="min-h-11 w-full min-w-0 rounded-2xl bg-niebla px-3.5 text-[15px] text-noche scheme-light placeholder:text-[#5a5f8f]"
+                className="min-h-11 w-full min-w-0 rounded-full bg-niebla px-4 text-[16px] text-noche scheme-light placeholder:text-[#5a5f8f]"
               />
               {chipAudio && (
                 <button
@@ -360,60 +370,58 @@ export function Panel() {
                   title={`Probar nota de voz (${chipAudio.duracion ?? "0:06"})`}
                   aria-label={`Probar nota de voz (${chipAudio.duracion ?? "0:06"})`}
                   onClick={() => enviar(chipAudio.texto, { duracion: chipAudio.duracion ?? "0:06" })}
-                  className="grid size-11 shrink-0 place-items-center rounded-2xl border border-[#c9d1fb] bg-niebla text-noche transition-colors hover:border-cielo hover:text-cielo disabled:opacity-50"
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-niebla text-noche transition-colors hover:bg-[#dfe5ff] hover:text-cielo disabled:opacity-50"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-5">
-                    <rect x="9" y="3" width="6" height="11" rx="3" />
-                    <path d="M5 10a7 7 0 0 0 14 0M12 17v4" />
-                  </svg>
+                  <IconoMicrofono className="size-5" />
                 </button>
               )}
-              <button disabled={escribiendo || !texto.trim()} className="boton boton-azul min-h-11 px-4 py-2 text-[15px] disabled:opacity-50">
-                Enviar
+              <button
+                disabled={escribiendo || !texto.trim()}
+                aria-label="Enviar mensaje"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-cielo text-white transition-colors hover:bg-cielo-hondo disabled:opacity-50"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-5">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </button>
             </form>
           </div>
 
-          {/* Panel del dueño en vivo */}
           <div
-            className={`${vistaMovil === "panel" ? "flex" : "hidden"} flex-col overflow-hidden rounded-[26px] border-2 bg-tarjeta transition-shadow lg:flex ${
-              destello ? "border-atardecer ring-2 ring-atardecer/40" : "border-linea"
+            className={`${vistaMovil === "panel" ? "flex" : "hidden"} ${ALTURA} min-h-0 flex-col overflow-hidden rounded-3xl border-2 bg-tarjeta transition-colors duration-300 lg:flex ${
+              destello ? "border-atardecer" : "border-linea"
             }`}
           >
-            <div className="flex items-center justify-between bg-noche px-5 py-3.5 text-white">
-              <div className="flex items-center gap-2.5">
-                <span className="size-2.5 rounded-full bg-atardecer" aria-hidden="true" />
-                <span className="font-titulo text-[17px] font-bold">Panel del negocio</span>
+            <div className="flex shrink-0 items-center justify-between gap-3 bg-noche px-5 py-3.5 text-white">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="size-2.5 shrink-0 rounded-full bg-atardecer" aria-hidden="true" />
+                <span className="truncate font-titulo text-[17px] font-bold">Panel del negocio</span>
               </div>
-              <span className="text-[13px] font-semibold text-white/80">
-                {estado.registros.length
-                  ? `${estado.registros.length} ${estado.registros.length === 1 ? "registro" : "registros"}`
-                  : "En espera"}
+              <span className="shrink-0 text-[13px] font-semibold text-white/80">
+                {hayRegistros ? `${estado.registros.length} ${estado.registros.length === 1 ? "registro" : "registros"}` : "En espera"}
               </span>
             </div>
 
             {!estado.botActivo && (
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-arrebol px-5 py-3 text-noche">
-                <p className="text-[14px] font-bold">
-                  Bot en pausa: te avisó para que responda una persona.
-                </p>
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-arrebol px-5 py-3 text-noche">
+                <p className="text-[14px] leading-snug font-bold">El bot se pausó y te avisó para que respondas tú.</p>
                 <button
                   type="button"
                   onClick={manejarReactivar}
-                  className="boton bg-noche min-h-9 px-4 py-1.5 text-[13px] text-white hover:bg-[#23285f]"
+                  className="min-h-9 shrink-0 rounded-full bg-noche px-4 text-[13px] font-bold text-white transition-colors hover:bg-[#23285f]"
                 >
                   Reactivar IA
                 </button>
               </div>
             )}
 
-            <div className="flex flex-1 flex-col gap-4 p-5">
-              {estado.registros.length === 0 ? (
-                <div className="flex flex-1 flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-linea px-5 py-8 text-center">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4 sm:p-5">
+              {!hayRegistros ? (
+                <div className="my-auto flex flex-col items-center px-4 py-6 text-center">
                   <Cabina ojos="normal" className="w-16" />
-                  <p className="mt-3 font-titulo text-[19px] font-bold text-tinta">Aquí sigues al mando</p>
-                  <p className="mt-1.5 max-w-[30ch] text-[15px] text-suave">
-                    Cada pedido, cita, cotización o alerta del chat aparece en vivo en esta vista.
+                  <p className="mt-3 font-titulo text-[19px] leading-tight font-bold text-tinta">Aquí sigues al mando</p>
+                  <p className="mt-1.5 max-w-[32ch] text-[15px] text-suave">
+                    Cada pedido, cita, cotización o alerta del chat aparece aquí en vivo.
                   </p>
                 </div>
               ) : (
@@ -421,19 +429,17 @@ export function Panel() {
                   {estado.registros.map((r) => {
                     const badge = badgeEstado[r.estado];
                     return (
-                      <li key={r.id} className="rounded-[20px] border-2 border-linea bg-fondo p-4">
+                      <li key={r.id} className="rounded-2xl border-2 border-linea bg-fondo p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className={`inline-flex rounded-full px-3 py-0.5 text-[12px] font-bold ${badge.clase}`}>
-                            {badge.texto}
-                          </span>
+                          <span className={`inline-flex rounded-full px-3 py-0.5 text-[12px] font-bold ${badge.clase}`}>{badge.texto}</span>
                           <span className="text-[12px] font-semibold text-suave">{r.hora}</span>
                         </div>
-                        <h3 className="mt-2.5 text-[19px] text-tinta">{r.titulo}</h3>
-                        <p className="mt-1.5 text-[14px] leading-relaxed text-suave whitespace-pre-line">{r.detalle}</p>
+                        <h3 className="mt-2.5 text-[18px] leading-tight text-tinta">{r.titulo}</h3>
+                        <p className="mt-1.5 text-[14px] leading-relaxed whitespace-pre-line text-suave">{r.detalle}</p>
                         {typeof r.total === "number" && (
-                          <div className="mt-3 flex items-baseline justify-between border-t border-linea pt-2.5">
+                          <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-linea pt-2.5">
                             <span className="text-[13px] font-semibold text-suave">Total de referencia</span>
-                            <span className="font-titulo text-[21px] font-extrabold text-tinta">{pesos(r.total)}</span>
+                            <span className="font-titulo text-[20px] font-extrabold text-tinta">{pesos(r.total)}</span>
                           </div>
                         )}
                       </li>
@@ -441,32 +447,21 @@ export function Panel() {
                   })}
                 </ul>
               )}
+            </div>
 
-              <ul className="list-disc space-y-1.5 pl-5 text-[14px] text-suave marker:text-atardecer">
-                <li>Tomas una conversación y el bot se detiene al instante.</li>
-                <li>Los precios salen de tu catálogo, nunca los inventa la IA.</li>
-              </ul>
-
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-linea pt-4">
-                <p className="text-[15px] font-semibold text-tinta">
-                  {estado.completado
-                    ? "¡Así de fácil funciona para tus clientes!"
-                    : "¿Te imaginas esto en tu WhatsApp?"}
-                </p>
-                <a
-                  href="#contacto"
-                  onClick={() => elegirServicio("chatbot")}
-                  className="boton boton-azul min-h-10 px-5 py-2 text-[14px]"
-                >
-                  Quiero esto en mi WhatsApp
-                </a>
-              </div>
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-t-2 border-linea px-5 py-3.5">
+              <p className="text-[15px] leading-snug font-semibold text-tinta">
+                {estado.completado ? "¡Así de fácil lo ven tus clientes!" : "¿Te imaginas esto en tu WhatsApp?"}
+              </p>
+              <a href="#contacto" onClick={() => elegirServicio("chatbot")} className="boton boton-azul min-h-10 px-5 py-2 text-[14px]">
+                Lo quiero en mi WhatsApp
+              </a>
             </div>
           </div>
         </div>
 
         <p className="mt-4 text-[14px] text-suave">
-          Demostración interactiva con negocios y precios de ejemplo. Funciona en tu navegador y no envía ni guarda datos.
+          Demostración con negocios y precios de ejemplo. Funciona en tu navegador y no envía ni guarda datos. Los precios salen del catálogo del negocio, no de la IA.
         </p>
       </div>
     </section>
