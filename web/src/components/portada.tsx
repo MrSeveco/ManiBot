@@ -42,7 +42,7 @@ export function Portada() {
           </p>
           <div className="relative z-1 mt-7 flex flex-wrap gap-3 max-md:flex-col max-md:items-start">
             <a href="#contacto" className="boton boton-azul">Quiero automatizar</a>
-            <a href="#servicios" className="boton boton-blanco">Ver servicios</a>
+            <a href="#demo" className="boton boton-blanco">Probar demo en vivo</a>
           </div>
           <CabinaCelular />
         </div>
