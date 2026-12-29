@@ -23,7 +23,8 @@ export const opcionesServicio: { id: ServicioId; nombre: string; pedido: string 
 export const nombreServicio = (id: ServicioId) => opcionesServicio.find((s) => s.id === id)!.nombre;
 
 export function redactar(servicio: ServicioId, tipo: string, detalle = "") {
-  const negocio = tipo.trim() ? `Tengo este tipo de negocio: ${tipo.trim().toLowerCase()},` : "Tengo un negocio";
   const pedido = opcionesServicio.find((s) => s.id === servicio)!.pedido;
-  return `Hola, ManiBot. ${negocio} y quiero ${pedido}.${detalle.trim() ? ` ${detalle.trim()}` : ""}`;
+  const negocio = tipo.trim() ? `para mi negocio: ${tipo.trim().toLowerCase()}.` : "para mi negocio.";
+  const extra = detalle.trim() ? ` Lo que quiero solucionar es: ${detalle.trim()}` : "";
+  return `Hola, ManiBot. Estoy interesado en ${pedido} ${negocio}${extra}`;
 }

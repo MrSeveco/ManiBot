@@ -55,7 +55,7 @@ export function Chat<E>({ nombre, etiqueta, inicio, estadoInicial, opcionesInici
 
   return (
     <div className={`flex flex-col overflow-hidden bg-niebla text-noche ${className}`}>
-      <div className="flex items-center gap-3 bg-cielo px-4 py-3 leading-tight text-white">
+      <div className="flex items-center gap-3 bg-cielo px-4 py-3 leading-tight text-white max-sm:pt-[max(0.75rem,env(safe-area-inset-top))]">
         <Cabina cuerpo="#fff" visor="#11143d" trazo="#fff" className="w-12 shrink-0" />
         <div className="min-w-0 flex-1"><b className="block wrap-anywhere">{nombre}</b><span className="text-sm">Asistente automático</span></div>
         {alCerrar && (
@@ -84,7 +84,7 @@ export function Chat<E>({ nombre, etiqueta, inicio, estadoInicial, opcionesInici
           <button key={o} type="button" onClick={() => enviar(o)} className="min-h-11 rounded-[22px] border-2 border-cielo bg-white px-3.5 text-[15px] font-semibold text-cielo hover:bg-[#dfe5ff]">{o}</button>
         ))}
       </div>
-      <form className="flex gap-2 bg-white p-2.5" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
+      <form className="flex gap-2 bg-white p-2.5 max-sm:pb-[max(0.625rem,env(safe-area-inset-bottom))]" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
         <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={300} autoComplete="off"
           aria-label="Escribe un mensaje" placeholder="Escribe un mensaje"
           className="min-h-12 w-full min-w-0 rounded-2xl bg-niebla px-4 text-base scheme-light placeholder:text-[#5a5f8f]" />

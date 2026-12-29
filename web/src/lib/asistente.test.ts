@@ -42,6 +42,8 @@ describe("bot de ManiBot", () => {
     for (const t of ["Hotel", "Mostrar habitaciones"]) r = asistir(r.estado, t, false);
     expect(r.estado).toEqual(ASISTENTE_INICIAL);
     expect(r.enviar).toBeUndefined();
-    expect(r.mensajes[0].enlace).toBe("Hola, ManiBot. Tengo este tipo de negocio: hotel, y quiero una página web. Mostrar habitaciones");
+    expect(r.mensajes[0].enlace).toBe(
+      "Hola, ManiBot. Estoy interesado en una página web para mi negocio: hotel. Lo que quiero solucionar es: Mostrar habitaciones",
+    );
   });
 });
