@@ -4,8 +4,8 @@ import { useId, useRef, useState } from "react";
 import { buscarNegocios, mismoTipo, otroNegocio, type Negocio } from "@/lib/negocios";
 
 /** Buscador de tipos de negocio. Si no aparece el que se busca, se puede usar lo que se escribió. */
-export function BuscadorNegocio({ etiqueta, valor, alElegir, className = "", grande = false }: {
-  etiqueta: string; valor: string; alElegir: (n: Negocio) => void; className?: string; grande?: boolean;
+export function BuscadorNegocio({ etiqueta, valor, alElegir, className = "" }: {
+  etiqueta: string; valor: string; alElegir: (n: Negocio) => void; className?: string;
 }) {
   const id = useId();
   const campo = useRef<HTMLInputElement>(null);
@@ -39,7 +39,7 @@ export function BuscadorNegocio({ etiqueta, valor, alElegir, className = "", gra
 
   return (
     <div className={`relative scroll-mt-4 ${className}`} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setTexto(null)}>
-      <label htmlFor={`${id}-campo`} className={grande ? "block font-titulo text-[22px] font-extrabold" : "block font-bold"}>{etiqueta}</label>
+      <label htmlFor={`${id}-campo`} className="block font-bold">{etiqueta}</label>
       <div className="relative mt-1.5">
         <input ref={campo} id={`${id}-campo`} role="combobox" aria-expanded={abierto} aria-controls={`${id}-lista`} aria-autocomplete="list"
           aria-activedescendant={abierto && opciones.length ? `${id}-${activo}` : undefined} autoComplete="off" maxLength={60}

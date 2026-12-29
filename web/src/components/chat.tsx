@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Mensaje } from "@/lib/motor";
+import type { Mensaje } from "@/lib/asistente";
 import { enlaceWhatsApp, sitio } from "@/lib/sitio";
 import { Cabina } from "./cabina";
 
@@ -10,7 +10,6 @@ type Respuesta<E> = { mensajes: Mensaje[]; estado: E; opciones: string[] };
 const burbuja = {
   bot: "self-start rounded-bl-[4px] bg-white",
   cliente: "self-end rounded-br-[4px] bg-cielo text-white",
-  aviso: "self-center bg-arrebol text-center text-sm",
 };
 
 /** Ventana de chat. La usan la demostración y el bot de ManiBot, cada uno con su propio `responder`. */

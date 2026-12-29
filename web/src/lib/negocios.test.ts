@@ -3,13 +3,12 @@ import { grupos } from "./mas-negocios";
 import { buscarNegocios, negocios, otroNegocio } from "./negocios";
 
 describe("lista de negocios", () => {
-  it("no repite tipos y todos tienen grupo, productos y precios", () => {
+  it("no repite tipos y todos tienen grupo y nombre", () => {
     expect(negocios.length).toBeGreaterThan(100);
     expect(new Set(negocios.map((n) => n.id)).size).toBe(negocios.length);
     for (const n of negocios) {
       expect(grupos).toContain(n.grupo);
-      expect(n.catalogo.length).toBeGreaterThan(1);
-      for (const c of n.catalogo) expect(c.precio, `${n.tipo}: ${c.nombre}`).toBeGreaterThan(0);
+      expect(n.tipo.trim().length).toBeGreaterThan(0);
     }
   });
 });

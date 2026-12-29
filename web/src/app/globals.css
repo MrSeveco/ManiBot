@@ -23,8 +23,6 @@
 
 @layer base {
   :root { color-scheme: light dark; }
-  :root[data-theme="light"] { color-scheme: light; }
-  :root[data-theme="dark"] { color-scheme: dark; }
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body { background: var(--color-fondo); color: var(--color-tinta); font-size: 17px; line-height: 1.55; overflow-x: clip; }
   h1, h2, h3 { font-family: var(--font-titulo); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }

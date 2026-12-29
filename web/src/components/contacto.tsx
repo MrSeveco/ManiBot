@@ -20,7 +20,9 @@ function LogoWhatsApp() {
 type Estado = "listo" | "enviando" | "enviada" | "fallo";
 
 export function Contacto() {
-  const { servicioId, elegirServicio, tipoElegido, elegirNegocio, detalle, escribirDetalle } = useSitio();
+  const { servicioId, elegirServicio } = useSitio();
+  const [tipoElegido, setTipoElegido] = useState("");
+  const [detalle, escribirDetalle] = useState("");
   const [nombre, setNombre] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [autoriza, setAutoriza] = useState(false);
@@ -63,7 +65,7 @@ export function Contacto() {
                   {opcionesServicio.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
                 </select>
               </label>
-              <BuscadorNegocio etiqueta="¿Qué tipo de negocio tienes?" valor={tipoElegido} alElegir={elegirNegocio} />
+              <BuscadorNegocio etiqueta="¿Qué tipo de negocio tienes?" valor={tipoElegido} alElegir={(n) => setTipoElegido(n.tipo)} />
               <label className="block font-bold">
                 {servicioId === "otra" ? "¿Qué quieres automatizar?" : "Cuéntanos más (opcional)"}
                 <textarea rows={3} maxLength={1500} value={detalle} onChange={(e) => escribirDetalle(e.target.value)} className="campo" />
