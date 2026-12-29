@@ -1,7 +1,9 @@
-import type { Mensaje } from "./motor";
 import { nombreServicio, opcionesServicio, redactar, type ServicioId } from "./servicios";
 import { sitio } from "./sitio";
 import { validar, type Solicitud } from "./solicitud";
+
+/** `enlace` agrega el botón de WhatsApp; si es un texto, ese es el mensaje que se envía. */
+export type Mensaje = { de: "bot" | "cliente"; texto: string; enlace?: boolean | string };
 
 /** El bot de ManiBot en la página. Contesta con respuestas aprobadas, sin inteligencia artificial, y toma solicitudes. */
 type Campo = "servicio" | "negocio" | "detalle" | "nombre" | "whatsapp" | "autoriza";
