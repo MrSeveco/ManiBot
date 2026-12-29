@@ -27,8 +27,8 @@ const badgeEstado: Record<EstadoTicket, { texto: string; clase: string }> = {
 
 const barrasAudio = [6, 12, 18, 10, 22, 14, 8, 20, 16, 10, 24, 12, 8, 16, 12, 6];
 
-/** Altura común del chat y del panel: se adapta al alto de la pantalla para que no haya saltos al escribir. */
-const ALTURA = "h-[clamp(460px,calc(100svh-190px),600px)] lg:h-[600px]";
+/** Altura común del chat y del panel: cómoda en celulares bajos y simétrica en escritorio. */
+const ALTURA = "h-[clamp(410px,64svh,560px)] lg:h-[600px]";
 
 function horaActual() {
   return new Intl.DateTimeFormat("es-CO", { hour: "numeric", minute: "2-digit" }).format(new Date());
@@ -201,7 +201,7 @@ export function Panel() {
                     role="tab"
                     aria-selected={activo}
                     onClick={() => cambiarModo(m.id)}
-                    className={`min-h-11 rounded-full px-3 text-[15px] font-bold transition-colors sm:px-6 ${
+                    className={`min-h-11 rounded-full px-2 text-[13px] font-bold transition-colors min-[380px]:px-4 min-[380px]:text-[15px] sm:px-6 ${
                       activo ? "bg-cielo text-white" : "text-tinta hover:bg-bruma"
                     }`}
                   >
@@ -215,7 +215,7 @@ export function Panel() {
 
           <div className="min-w-0">
             <p className="mb-2 text-[14px] font-bold text-suave">Prueba en 1 toque</p>
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 pr-6 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pr-1 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
               {modo.chips.map((chip) => (
                 <button
                   key={chip.etiqueta}
@@ -331,8 +331,24 @@ export function Panel() {
               )}
             </div>
 
+            {novedadPanel && vistaMovil === "chat" && (
+              <div className="flex shrink-0 items-center justify-between gap-2 bg-arrebol px-4 py-2 text-[13px] font-bold text-noche lg:hidden">
+                <span>✓ Actualizado en el panel</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVistaMovil("panel");
+                    setNovedadPanel(false);
+                  }}
+                  className="shrink-0 underline underline-offset-2"
+                >
+                  Ver panel →
+                </button>
+              </div>
+            )}
+
             {opciones.length > 0 && (
-              <div className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex shrink-0 gap-2 overflow-x-auto px-4 pr-8 pb-3 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {opciones.map((op) => (
                   <button
                     key={op}

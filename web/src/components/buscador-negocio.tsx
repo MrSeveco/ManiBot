@@ -51,11 +51,11 @@ export function BuscadorNegocio({ etiqueta, valor, alElegir, className = "" }: {
             if (window.innerWidth < 768) e.currentTarget.parentElement?.parentElement?.scrollIntoView({ block: "start" });
           }} onClick={() => !abierto && setTexto("")}
           onChange={(e) => { setTexto(e.target.value); setActivo(0); }} onKeyDown={tecla}
-          className="campo mt-0 border-2 border-noche pr-[116px] font-semibold placeholder:text-[#5a5f8f]" />
-        <button type="button" onClick={() => (texto?.trim() ? elegir(opciones[activo]) : campo.current?.focus())}
-          className="boton boton-azul absolute inset-y-1 right-1 min-h-0 gap-2 rounded-xl px-3.5 py-0 text-[15px]">
+          className="campo mt-0 border-2 border-noche pr-14 font-semibold placeholder:text-[#5a5f8f] min-[420px]:pr-[116px]" />
+        <button type="button" aria-label="Buscar negocio" onClick={() => (texto?.trim() ? elegir(opciones[activo]) : campo.current?.focus())}
+          className="boton boton-azul absolute inset-y-1 right-1 min-h-0 gap-2 rounded-xl px-3 py-0 text-[15px] min-[420px]:px-3.5">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg>
-          Buscar
+          <span className="max-[420px]:hidden">Buscar</span>
         </button>
       </div>
       {abierto && (

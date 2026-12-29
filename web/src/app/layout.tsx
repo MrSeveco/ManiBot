@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: sitio.url ? undefined : { index: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffd0b8" };
+export const viewport: Viewport = { themeColor: "#ffd0b8", viewportFit: "cover" };
 
 export default function Raiz({ children }: { children: React.ReactNode }) {
   return (

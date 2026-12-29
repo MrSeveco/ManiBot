@@ -40,7 +40,7 @@ export function Contacto() {
   }
 
   const enlace = (
-    <a href={enlaceWhatsApp(sitio.whatsapp, redactar(servicioId, tipoElegido, detalle))} target="_blank" rel="noopener" className="boton boton-blanco gap-2.5">
+    <a href={enlaceWhatsApp(sitio.whatsapp, redactar(servicioId, tipoElegido, detalle))} target="_blank" rel="noopener" className="boton boton-blanco w-full gap-2.5 sm:w-auto">
       <LogoWhatsApp />
       Escribir por WhatsApp
     </a>
@@ -48,9 +48,9 @@ export function Contacto() {
 
   return (
     <section id="contacto" className="franja bg-cielo text-white">
-      <div className="contenedor grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1.1fr_.9fr]">
-        <Image src="/marca/eslogan.svg" alt={sitio.eslogan} width={1400} height={1000} className="h-auto w-full" />
-        <div id="contacto-formulario">
+      <div className="contenedor grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_.9fr]">
+        <Image src="/marca/eslogan.svg" alt={sitio.eslogan} width={1400} height={1000} className="order-2 mx-auto h-auto w-full max-w-[340px] lg:order-1 lg:max-w-none" />
+        <div id="contacto-formulario" className="order-1 lg:order-2">
           <h2 className="titulo-2">Cuéntanos de tu negocio</h2>
           {estado === "enviada" ? (
             <div role="status" className="mt-5">
@@ -86,7 +86,7 @@ export function Contacto() {
                 {error || (estado === "fallo" ? "No pudimos enviar tu solicitud. Escríbenos por WhatsApp: el mensaje ya está listo." : "")}
               </p>
               <div className="flex flex-wrap gap-3">
-                {sitio.avisosPorCorreo && estado !== "fallo" && <button className="boton bg-noche text-white hover:bg-[#23285f]">{estado === "enviando" ? "Enviando…" : "Enviar solicitud"}</button>}
+                {sitio.avisosPorCorreo && estado !== "fallo" && <button className="boton w-full bg-noche text-white hover:bg-[#23285f] sm:w-auto">{estado === "enviando" ? "Enviando…" : "Enviar solicitud"}</button>}
                 {enlace}
               </div>
             </form>
