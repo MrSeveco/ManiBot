@@ -1,4 +1,7 @@
-import { grupos } from "@/lib/mas-negocios";
+const grupos = [
+  "Comida y bebida", "Tiendas", "Belleza y bienestar", "Construcción y hogar", "Vehículos y transporte",
+  "Turismo y eventos", "Servicios profesionales", "Educación", "Mascotas y campo", "Industria y distribución",
+];
 
 export function ListaNegocios() {
   return (

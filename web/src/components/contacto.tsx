@@ -6,7 +6,6 @@ import { useState } from "react";
 import { opcionesServicio, redactar, type ServicioId } from "@/lib/servicios";
 import { enlaceWhatsApp, sitio } from "@/lib/sitio";
 import { enviarSolicitud, validar } from "@/lib/solicitud";
-import { BuscadorNegocio } from "./buscador-negocio";
 import { useSitio } from "./estado-sitio";
 
 function LogoWhatsApp() {
@@ -65,7 +64,17 @@ export function Contacto() {
                   {opcionesServicio.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
                 </select>
               </label>
-              <BuscadorNegocio etiqueta="¿Qué tipo de negocio tienes?" valor={tipoElegido} alElegir={(n) => setTipoElegido(n.tipo)} />
+              <label className="block font-bold">
+                ¿Qué tipo de negocio tienes?
+                <input
+                  type="text"
+                  maxLength={80}
+                  value={tipoElegido}
+                  onChange={(e) => setTipoElegido(e.target.value)}
+                  placeholder="Por ejemplo: ferretería, restaurante, boutique…"
+                  className="campo"
+                />
+              </label>
               <label className="block font-bold">
                 {servicioId === "otra" ? "¿Qué quieres automatizar?" : "Cuéntanos más (opcional)"}
                 <textarea rows={3} maxLength={1500} value={detalle} onChange={(e) => escribirDetalle(e.target.value)} className="campo" />
