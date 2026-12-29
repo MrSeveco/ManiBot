@@ -13,11 +13,16 @@ export function Pasos() {
       <div className="contenedor">
         <h2 className="titulo-2">Tu chatbot en cuatro pasos</h2>
         <p className="mt-4 text-[19px] text-suave">Nosotros lo instalamos y tú lo apruebas. La meta es tenerlo listo en 5 días hábiles desde que nos entregas tu información.</p>
-        <ol className="relative mt-11 grid gap-y-9 before:absolute before:-inset-x-[50vw] before:top-[2px] before:hidden before:h-1.5 before:bg-atardecer sm:grid-cols-2 lg:grid-cols-4 lg:before:block">
-          {pasos.map((p) => (
-            <li key={p.titulo} className="relative pr-7">
-              <Cabina ojos={p.ojos} className="-ml-1.5 w-[104px]" />
-              <h3 className="mt-3 text-[22px]">{p.titulo}</h3>
+        <ol className="relative mt-11 grid gap-y-8 border-l-4 border-atardecer pl-5 before:absolute before:-inset-x-[50vw] before:top-[2px] before:hidden before:h-1.5 before:bg-atardecer sm:grid-cols-2 sm:gap-x-8 sm:gap-y-9 sm:border-l-0 sm:pl-0 lg:grid-cols-4 lg:gap-x-0 lg:before:block">
+          {pasos.map((p, i) => (
+            <li key={p.titulo} className="relative lg:pr-7">
+              <div className="flex items-center gap-3 sm:block">
+                <Cabina ojos={p.ojos} className="-ml-1.5 w-[80px] shrink-0 sm:w-[104px]" />
+                <span className="font-titulo text-[13px] font-extrabold tracking-[0.08em] text-enlace sm:hidden">
+                  PASO 0{i + 1}
+                </span>
+              </div>
+              <h3 className="mt-2 text-[22px] sm:mt-3">{p.titulo}</h3>
               <p className="mt-1.5 text-suave">{p.texto}</p>
             </li>
           ))}

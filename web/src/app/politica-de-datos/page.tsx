@@ -41,7 +41,7 @@ const secciones: [string, string[]][] = [
 export default function PoliticaDeDatos() {
   return (
     <>
-      <header className="bg-arrebol py-4">
+      <header className="sticky top-0 z-20 border-b border-noche/10 bg-arrebol/95 py-3 backdrop-blur-md">
         <div className="contenedor flex items-center justify-between gap-6">
           <Link href="/"><Image src="/marca/logo.svg" alt="ManiBot, inicio" width={168} height={48} /></Link>
           <Link href="/" className="py-2 font-semibold text-noche underline underline-offset-4">Volver</Link>

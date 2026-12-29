@@ -3,7 +3,7 @@ import { grupos } from "@/lib/mas-negocios";
 export function ListaNegocios() {
   return (
     <div className="mt-8 border-t-2 border-t-tinta pt-7">
-      <ul className="grid list-disc gap-x-12 gap-y-3 pl-5 font-titulo text-[20px] font-bold text-tinta marker:text-atardecer sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid list-disc gap-x-12 gap-y-2.5 pl-5 font-titulo text-[17px] font-bold text-tinta marker:text-atardecer sm:grid-cols-2 sm:gap-y-3 sm:text-[20px] lg:grid-cols-3">
         {grupos.map((g) => (
           <li key={g} className="pl-1">{g}</li>
         ))}

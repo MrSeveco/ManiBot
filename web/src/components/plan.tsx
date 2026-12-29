@@ -20,9 +20,9 @@ export function Plan() {
             )}
             {pruebaDias > 0 && <p className="mt-4 font-bold">Pruébalo gratis durante {pruebaDias} días.</p>}
             <p className="mt-4 mb-7">Sin cláusula de permanencia. Cancelas cuando quieras, avisando con 15 días.</p>
-            <a href="#contacto" className="boton boton-blanco mt-auto">{precio.definidos ? "Quiero este plan" : "Pedir cotización"}</a>
+            <a href="#contacto" className="boton boton-blanco mt-auto w-full sm:w-auto">{precio.definidos ? "Quiero este plan" : "Pedir cotización"}</a>
           </div>
-          <ul className="grid list-disc content-center gap-x-10 gap-y-3 p-7 pl-12 marker:text-atardecer lg:grid-cols-2 lg:p-10 lg:pl-14">
+          <ul className="grid list-disc content-center gap-x-10 gap-y-3 px-6 py-7 pl-10 marker:text-atardecer sm:p-7 sm:pl-12 lg:grid-cols-2 lg:p-10 lg:pl-14">
             {plan.incluye.map((i) => <li key={i} className="pl-1">{i}</li>)}
           </ul>
         </div>
